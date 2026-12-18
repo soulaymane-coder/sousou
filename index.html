@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Sousou, portail de mini-jeux pour apprendre à générer, gérer et faire fructifier ton argent : empire clicker, bourse, commerce, budget, quiz et intérêts composés.">
+<meta name="theme-color" content="#0b7a55">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sousou">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<title>Sousou — Joue, apprends, fais fructifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf3ff; --bg2:#ffffff; --ink:#17233b; --muted:#5b6b87; --line:#d7e4f5;
+  --brand:#ffcf3f; --brand-ink:#5c4300; --green:#22b573; --red:#ef476f; --blue:#3a86ff;
+  --card:#ffffff; --shadow:0 10px 28px rgba(23,50,100,.13);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1526;--bg2:#141f38;--ink:#f2f6ff;--muted:#a9b8d4;--line:#26365a;--card:#16223d;--shadow:0 10px 28px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:40px}
+h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg2) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:3px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:2px}
+.coin{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ffe98a,#ffcf3f 55%,#f0a500);
+  border:3px solid #d98e00;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:24px;color:#7a5200;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
+.logo b{font-family:"Baloo 2";font-size:30px;letter-spacing:.5px}
+.logo small{display:block;font-size:11px;font-weight:900;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin-top:-6px;text-align:left}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;height:44px;border:3px solid var(--line);border-radius:999px;background:var(--bg);
+  color:var(--ink);padding:0 18px 0 42px;font-weight:700;outline:none}
+.search input:focus{border-color:var(--blue)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+.wallet{display:flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);
+  font-weight:900;border-radius:999px;padding:8px 16px 8px 10px;border:3px solid #d98e00;white-space:nowrap}
+.wallet .mini{width:26px;height:26px;border-radius:50%;background:#fff3c4;border:2px solid #d98e00;display:grid;place-items:center;font-size:15px}
+@media(max-width:640px){.logo small{display:none}.logo b{font-size:24px}.search{display:none}.wallet{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{margin-top:20px;border-radius:28px;overflow:hidden;position:relative;color:#fff;
+  background:linear-gradient(115deg,#0b7a55 0%,#12a150 42%,#3a86ff 100%);box-shadow:var(--shadow)}
+.hero-in{padding:34px 34px 30px;position:relative;z-index:2;max-width:640px}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800}
+.hero h1 .hl{color:#ffe066}
+.hero p{font-size:17px;font-weight:700;opacity:.95;margin:12px 0 20px;line-height:1.45}
+.hero .cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0b7a55;border:0;border-radius:999px;
+  padding:12px 24px;font-weight:900;font-size:16px;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.hero .cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.hero-coins{position:absolute;right:-10px;top:0;bottom:0;width:46%;z-index:1;pointer-events:none}
+.hero-coins span{position:absolute;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;color:#7a5200;
+  background:radial-gradient(circle at 32% 30%,#ffe98a,#ffcf3f 55%,#f0a500);border:4px solid #d98e00;
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 14px 24px rgba(0,0,0,.25);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+@media(max-width:640px){.hero-in{padding:26px 22px}.hero-coins{opacity:.16;width:70%}}
+
+/* ---------- categories ---------- */
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 6px}
+.cat{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:8px 18px;font-weight:900;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.cat .dot{width:12px;height:12px;border-radius:50%}
+.cat[aria-pressed="true"]{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.section-head{display:flex;align-items:baseline;gap:14px;margin:26px 0 14px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(24px,4vw,34px);font-weight:800}
+.section-head p{margin:0;color:var(--muted);font-weight:700}
+
+/* ---------- game grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.tile{border:0;text-align:left;border-radius:22px;overflow:hidden;padding:0;color:#fff;position:relative;
+  min-height:210px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.tile.big{grid-column:span 2}
+@media(max-width:620px){.tile.big{grid-column:span 2}.tile{min-height:190px}}
+.tile-art{flex:1;display:grid;place-items:center;padding:22px 12px 8px;position:relative}
+.tile-art svg{width:96px;height:96px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.tile.big .tile-art svg{width:120px;height:120px}
+.tile-info{padding:12px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.28))}
+.tile-info h3{font-size:21px;font-weight:800}
+.tile-info p{margin:3px 0 0;font-size:13.5px;font-weight:700;opacity:.94;line-height:1.35}
+.tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#17233b;font-size:11.5px;
+  font-weight:900;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:5px 11px;z-index:2}
+.play{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#fff;color:#17233b;
+  display:grid;place-items:center;z-index:2;box-shadow:0 5px 12px rgba(0,0,0,.25)}
+.empty{grid-column:1/-1;text-align:center;padding:44px 16px;background:var(--card);border-radius:22px;
+  border:3px dashed var(--line);color:var(--muted);font-weight:800}
+
+/* ---------- progress / lessons ---------- */
+.panel{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.level-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.level-badge{width:74px;height:74px;border-radius:22px;background:linear-gradient(140deg,#ffcf3f,#ff8a00);
+  display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:15px;text-align:center;line-height:1.1;
+  box-shadow:0 8px 18px rgba(240,140,0,.4)}
+.level-badge b{font-size:30px;display:block}
+.level-main{flex:1;min-width:220px}
+.level-main h3{font-size:23px}
+.level-main p{margin:4px 0 10px;color:var(--muted);font-weight:700}
+.bar{height:16px;border-radius:999px;background:var(--bg);border:2px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#22b573,#8ee63c);transition:width .6s}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.lessons{grid-template-columns:1fr}}
+.lesson{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.lesson .num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-weight:800;font-size:19px;margin-bottom:12px}
+.lesson h3{font-size:20px;margin-bottom:6px}
+.lesson p{margin:0;color:var(--muted);font-weight:600;line-height:1.5;font-size:15px}
+footer{margin-top:40px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;line-height:1.6}
+
+/* ---------- install app ---------- */
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .cta.install{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.85);box-shadow:none}
+.hero .cta.install:active{transform:translateY(3px)}
+.install-panel{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.install-panel img{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow);flex:none}
+.install-main{flex:1;min-width:240px}
+.install-main h3{font-size:23px;margin-bottom:6px}
+.install-main p{margin:0 0 14px;color:var(--muted);font-weight:700;line-height:1.55}
+.install-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:700px){.install-steps{grid-template-columns:1fr}}
+.install-steps h4{font-family:"Baloo 2";font-size:17px;margin:0 0 8px}
+.install-steps ol{margin:0;padding-left:22px;color:var(--muted);font-weight:700;line-height:1.65}
+.install-steps b{color:var(--ink)}
+
+/* ---------- game view ---------- */
+#gameView{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);
+  border:3px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:900;margin:20px 0 14px}
+.game-shell{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.game-head{padding:22px 24px;color:#fff}
+.game-head h2{font-size:clamp(26px,5vw,38px);font-weight:800}
+.game-head p{margin:6px 0 0;font-weight:700;opacity:.95;max-width:640px;line-height:1.45}
+.game-body{padding:22px 24px 26px}
+@media(max-width:620px){.game-body{padding:16px}.game-head{padding:18px}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px 16px;min-width:118px}
+.stat small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.stat b{font-family:"Baloo 2";font-size:24px}
+.btn{border:0;border-radius:999px;padding:12px 24px;font-weight:900;font-size:16px;background:var(--green);color:#fff;
+  box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.btn.blue{background:var(--blue)} .btn.red{background:var(--red)} .btn.gold{background:#f0a500}
+.btn.ghost{background:var(--bg);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.tip{margin-top:20px;background:color-mix(in srgb,var(--brand) 22%,var(--card));border:3px solid var(--brand);
+  border-radius:18px;padding:16px 18px;font-weight:700;line-height:1.55}
+.tip b{font-family:"Baloo 2";font-size:17px}
+.result{text-align:center;padding:14px 6px}
+.result .big-num{font-family:"Baloo 2";font-size:clamp(40px,9vw,64px);font-weight:800;color:var(--green)}
+.result p{color:var(--muted);font-weight:700;line-height:1.55;max-width:520px;margin:8px auto}
+
+/* clicker */
+.click-zone{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}
+@media(max-width:760px){.click-zone{grid-template-columns:1fr}}
+.big-coin{width:min(230px,62vw);aspect-ratio:1;border-radius:50%;margin:8px auto;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#fff0a3,#ffcf3f 52%,#f0a500);border:7px solid #d98e00;
+  font-family:"Baloo 2";font-weight:800;font-size:96px;color:#7a5200;cursor:pointer;user-select:none;-webkit-user-select:none;
+  box-shadow:inset 0 0 0 8px rgba(255,255,255,.4),0 18px 30px rgba(217,142,0,.35);transition:transform .06s;position:relative}
+.big-coin:active{transform:scale(.94)}
+.float-plus{position:absolute;font-family:"Baloo 2";font-weight:800;color:var(--green);font-size:24px;pointer-events:none;
+  animation:rise .9s ease-out forwards;z-index:3}
+@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+.upgrade{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);
+  border:3px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:10px;color:var(--ink)}
+.upgrade:hover:not(:disabled){border-color:var(--green)}
+.upgrade:disabled{opacity:.5;cursor:not-allowed}
+.upgrade .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.upgrade .ic svg{width:30px;height:30px}
+.upgrade b{font-size:16.5px;display:block}
+.upgrade small{color:var(--muted);font-weight:700}
+.upgrade .cost{margin-left:auto;text-align:right;font-weight:900;white-space:nowrap}
+.upgrade .cost small{display:block;color:var(--green)}
+
+/* market / bourse */
+canvas.chart,canvas.arcade{width:100%;border-radius:18px;border:3px solid var(--line);background:var(--bg);display:block}
+canvas.arcade{touch-action:none;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 8px;text-align:left;border-bottom:2px solid var(--line);font-weight:700;vertical-align:middle}
+th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.mini-btn{border:0;border-radius:999px;padding:8px 16px;font-weight:900;color:#fff;background:var(--green);min-height:38px}
+.mini-btn.sell{background:var(--red)} .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.up{color:var(--green);font-weight:900}.down{color:var(--red);font-weight:900}
+.news{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:800;margin:14px 0}
+.trade-btns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+@media(max-width:620px){th.hide,td.hide{display:none}th,td{padding:10px 4px}.mini-btn{padding:8px 12px;font-size:14px}}
+
+/* quiz / budget */
+.q-progress{display:flex;gap:6px;margin-bottom:18px}
+.q-progress i{flex:1;height:10px;border-radius:999px;background:var(--line)}
+.q-progress i.done{background:var(--green)} .q-progress i.now{background:var(--brand)}
+.question{font-family:"Baloo 2";font-size:clamp(21px,4.4vw,28px);font-weight:700;line-height:1.25;margin-bottom:18px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.answers{grid-template-columns:1fr}}
+.answer{text-align:left;background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:16px 18px;
+  font-weight:800;font-size:16px;color:var(--ink);line-height:1.4}
+.answer:hover:not(:disabled){border-color:var(--blue)}
+.answer.correct{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)}
+.answer.wrong{background:color-mix(in srgb,var(--red) 15%,var(--card));border-color:var(--red)}
+.answer:disabled{cursor:default;opacity:.85}
+.explain{margin-top:16px;border-radius:16px;padding:15px 18px;font-weight:700;line-height:1.55;background:var(--bg);border:2px solid var(--line)}
+
+/* simulator */
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+@media(max-width:700px){.sliders{grid-template-columns:1fr}}
+.slider-row label{display:flex;justify-content:space-between;font-weight:900;margin-bottom:6px}
+.slider-row label output{color:var(--green);font-family:"Baloo 2";font-size:19px}
+input[type=range]{width:100%;height:36px;accent-color:var(--green);cursor:pointer}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;margin-top:22px;padding:14px;background:var(--bg);
+  border:2px solid var(--line);border-radius:18px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#8ee63c,#22b573);min-height:4px;position:relative}
+.bars i.paid{background:linear-gradient(180deg,#ffd34d,#f0a500)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-weight:800;color:var(--muted);font-size:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.legend .l1::before{background:#f0a500}.legend .l2::before{background:#22b573}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px);background:var(--ink);color:var(--bg2);font-weight:900;border-radius:999px;
+  padding:13px 24px;z-index:60;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="logo" id="logoBtn" aria-label="Retour à l'accueil Sousou">
+      <span class="coin">€</span>
+      <span><b>Sousou</b><small>Joue · Apprends · Gagne</small></span>
+    </button>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Chercher un jeu…" aria-label="Chercher un jeu">
+    </div>
+    <div class="wallet" title="Tes pièces Sousou gagnées en jouant"><span class="mini">€</span><span id="walletCoins">0</span>&nbsp;pièces</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= HOME ================= -->
+  <div id="homeView">
+    <section class="hero">
+      <div class="hero-coins" aria-hidden="true">
+        <span style="width:130px;height:130px;font-size:58px;right:12%;top:16%">€</span>
+        <span style="width:76px;height:76px;font-size:34px;right:52%;top:8%;animation-delay:.7s">€</span>
+        <span style="width:92px;height:92px;font-size:42px;right:38%;bottom:8%;animation-delay:1.3s">€</span>
+        <span style="width:56px;height:56px;font-size:25px;right:6%;bottom:14%;animation-delay:.4s">€</span>
+      </div>
+      <div class="hero-in">
+        <h1>Des jeux pour apprendre à <span class="hl">générer de l'argent</span></h1>
+        <p>Monte ton empire, trade sur les marchés, gère ton budget et deviens un as de l'épargne — le tout en jouant, sans risquer un vrai centime.</p>
+        <div class="hero-ctas">
+          <button class="cta" id="heroPlay">▶&nbsp; Commencer à jouer</button>
+          <button class="cta install" id="heroInstall">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+            Installer l'app
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="cats" id="cats" aria-label="Catégories de jeux"></nav>
+
+    <div class="section-head">
+      <h2>Jeux populaires</h2>
+      <p id="gamesCount"></p>
+    </div>
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <div class="section-head"><h2>Ton parcours de futur riche</h2></div>
+    <section class="panel">
+      <div class="level-row">
+        <div class="level-badge"><span>Niveau<b id="levelNum">1</b></span></div>
+        <div class="level-main">
+          <h3 id="levelTitle">Petit épargnant</h3>
+          <p id="levelText">Gagne des pièces en jouant pour monter de niveau.</p>
+          <div class="bar" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="levelBarWrap"><i id="levelBar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Les 3 règles d'or</h2>
+      <p>Ce que tous les jeux de Sousou t'apprennent</p>
+    </div>
+    <section class="lessons">
+      <article class="lesson">
+        <div class="num" style="background:#22b573">1</div>
+        <h3>Gagner plus</h3>
+        <p>Un revenu ne tombe pas du ciel : on vend un produit, un service ou une compétence. Plus la valeur que tu apportes est grande, plus tu peux gagner.</p>
+      </article>
+      <article class="lesson">
+        <div class="num" style="background:#3a86ff">2</div>
+        <h3>Dépenser moins que tu gagnes</h3>
+        <p>La différence entre ce qui rentre et ce qui sort, c'est ton épargne. Sans elle, impossible d'investir ni de faire face aux imprévus.</p>
+      </article>
+      <article class="lesson">
+        <div class="num" style="background:#f0a500">3</div>
+        <h3>Faire travailler ton argent</h3>
+        <p>Investi intelligemment, ton argent produit des intérêts, qui produisent à leur tour des intérêts : c'est la magie des intérêts composés.</p>
+      </article>
+    </section>
+
+    <div class="section-head" id="installHead">
+      <h2>Sousou sur ton téléphone</h2>
+      <p>Comme une vraie application, avec son icône</p>
+    </div>
+    <section class="panel install-panel" id="installPanel">
+      <img src="icon-192.png" alt="Icône de l'application Sousou : une pièce dorée">
+      <div class="install-main">
+        <h3>Installe Sousou sur ton écran d'accueil</h3>
+        <p>Une fois installée, Sousou s'ouvre en plein écran, fonctionne hors-ligne, et tes pièces et ton niveau restent gardés sur ton téléphone d'une partie à l'autre.</p>
+        <button class="btn" id="installBtn">Installer Sousou</button>
+        <div class="install-steps">
+          <div>
+            <h4>Sur iPhone (Safari)</h4>
+            <ol>
+              <li>Ouvre cette page dans <b>Safari</b></li>
+              <li>Touche le bouton <b>Partager</b> en bas de l'écran</li>
+              <li>Choisis <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b></li>
+            </ol>
+          </div>
+          <div>
+            <h4>Sur Android (Chrome)</h4>
+            <ol>
+              <li>Ouvre cette page dans <b>Chrome</b></li>
+              <li>Touche le bouton <b>Installer Sousou</b> ci-dessus, ou le menu <b>⋮</b></li>
+              <li>Choisis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Sousou est un portail de jeux éducatifs : l'argent y est fictif, les leçons sont bien réelles.<br>
+      Investir comporte des risques — ne mets jamais en jeu l'argent dont tu as besoin pour vivre.
+    </footer>
+  </div>
+
+  <!-- ================= GAME ================= -->
+  <div id="gameView">
+    <button class="back" id="backBtn">← Tous les jeux</button>
+    <section class="game-shell">
+      <div class="game-head" id="gameHead"></div>
+      <div class="game-body" id="gameBody"></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+var $ = function(id){ return document.getElementById(id); };
+var fmt = function(n){ return Math.round(n).toLocaleString("fr-FR") + " €"; };
+var fmtNum = function(n){ return Math.round(n).toLocaleString("fr-FR"); };
+var timers = [];
+function every(ms, fn){ var t = setInterval(fn, ms); timers.push(t); return t; }
+function stopTimers(){ timers.forEach(clearInterval); timers = []; }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* ================= progression ================= */
+/* Pièces et niveau gardés sur l'appareil (version installable) :
+   la clé reste stable d'une mise à jour à l'autre. */
+var COINS_KEY = "sousou-coins-v1";
+var coins = 0;
+try {
+  var savedCoins = parseInt(window.localStorage.getItem(COINS_KEY), 10);
+  if(!isNaN(savedCoins) && savedCoins > 0) coins = savedCoins;
+} catch(e) {}
+function saveCoins(){
+  try { window.localStorage.setItem(COINS_KEY, String(coins)); } catch(e) {}
+}
+var LEVELS = [
+  {at:0,    title:"Petit épargnant"},
+  {at:100,  title:"Chasseur de bonnes affaires"},
+  {at:300,  title:"Entrepreneur en herbe"},
+  {at:700,  title:"Investisseur malin"},
+  {at:1500, title:"Magnat des affaires"},
+  {at:3000, title:"Légende de Sousou"}
+];
+function addCoins(n, why){
+  if(n <= 0) return;
+  var before = levelOf(coins);
+  coins += n;
+  saveCoins();
+  $("walletCoins").textContent = fmtNum(coins);
+  var after = levelOf(coins);
+  renderLevel();
+  if(after > before) toast("Niveau " + (after+1) + " atteint : " + LEVELS[after].title + " !");
+  else if(why) toast("+" + n + " pièces — " + why);
+}
+function levelOf(c){ var l = 0; LEVELS.forEach(function(L,i){ if(c >= L.at) l = i; }); return l; }
+function renderLevel(){
+  var l = levelOf(coins), next = LEVELS[l+1];
+  $("levelNum").textContent = l+1;
+  $("levelTitle").textContent = LEVELS[l].title;
+  if(next){
+    var pct = Math.round((coins - LEVELS[l].at) / (next.at - LEVELS[l].at) * 100);
+    $("levelBar").style.width = pct + "%";
+    $("levelBarWrap").setAttribute("aria-valuenow", pct);
+    $("levelText").textContent = fmtNum(coins) + " pièces — encore " + fmtNum(next.at - coins) + " pour devenir « " + next.title + " ».";
+  } else {
+    $("levelBar").style.width = "100%";
+    $("levelText").textContent = fmtNum(coins) + " pièces — tu as atteint le sommet de Sousou !";
+  }
+}
+
+/* ================= catalogue ================= */
+function svgIcon(paths){ return '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">' + paths + '</svg>'; }
+var GAMES = [
+  { id:"empire", cat:"business", big:true, title:"Empire Clicker",
+    desc:"Clique, vends, réinvestis : de la limonade à la multinationale.",
+    grad:"linear-gradient(135deg,#f59e0b,#ef476f)",
+    art:svgIcon('<circle cx="50" cy="56" r="34" fill="#ffcf3f" stroke="#d98e00" stroke-width="5"/><text x="50" y="72" text-anchor="middle" font-size="42" font-weight="800" fill="#7a5200" font-family="Baloo 2">€</text><path d="M22 30 L50 12 L78 30" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>') },
+  { id:"bourse", cat:"investir", title:"Bourse Express",
+    desc:"Achète bas, vends haut… ou pas. 30 jours pour battre le marché.",
+    grad:"linear-gradient(135deg,#3a86ff,#8338ec)",
+    art:svgIcon('<path d="M12 78 L36 52 L52 64 L86 26" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M66 24 L88 24 L88 46" stroke="#8ee63c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>') },
+  { id:"marche", cat:"business", title:"Marché Malin",
+    desc:"Achète et revends sneakers, consoles et cartes rares au meilleur prix.",
+    grad:"linear-gradient(135deg,#06d6a0,#118ab2)",
+    art:svgIcon('<path d="M18 34 h64 l-6 40 a8 8 0 0 1-8 7 H32 a8 8 0 0 1-8-7 Z" fill="#fff"/><path d="M36 34 a14 14 0 0 1 28 0" stroke="#fff" stroke-width="8" fill="none"/><text x="50" y="70" text-anchor="middle" font-size="30" font-weight="800" fill="#118ab2" font-family="Baloo 2">€</text>') },
+  { id:"budget", cat:"epargne", title:"Budget Hero",
+    desc:"Un salaire, des choix, des imprévus : tiendras-tu le mois en épargnant ?",
+    grad:"linear-gradient(135deg,#22b573,#0b7a55)",
+    art:svgIcon('<path d="M50 12 a30 30 0 1 0 30 30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="50" cy="42" r="9" fill="#ffcf3f"/><path d="M28 88 h44 M38 76 h24" stroke="#fff" stroke-width="8" stroke-linecap="round"/>') },
+  { id:"quiz", cat:"apprendre", title:"Quiz Millionnaire",
+    desc:"10 questions d'argent, de la tirelire aux intérêts composés.",
+    grad:"linear-gradient(135deg,#8338ec,#ef476f)",
+    art:svgIcon('<text x="50" y="74" text-anchor="middle" font-size="72" font-weight="800" fill="#fff" font-family="Baloo 2">?</text><circle cx="50" cy="50" r="42" stroke="#ffcf3f" stroke-width="6" fill="none"/>') },
+  { id:"attrape", cat:"arcade", title:"Attrape les Pièces",
+    desc:"Remplis ta tirelire, évite les factures. Réflexes et épargne !",
+    grad:"linear-gradient(135deg,#ff8a00,#ffcf3f)",
+    art:svgIcon('<circle cx="34" cy="30" r="16" fill="#fff3c4" stroke="#d98e00" stroke-width="4"/><text x="34" y="39" text-anchor="middle" font-size="20" font-weight="800" fill="#7a5200" font-family="Baloo 2">€</text><circle cx="68" cy="22" r="12" fill="#fff3c4" stroke="#d98e00" stroke-width="4"/><path d="M20 58 h60 l-8 30 H28 Z" fill="#fff"/>') },
+  { id:"interets", cat:"investir", big:true, title:"La Machine à Intérêts",
+    desc:"Découvre pourquoi commencer tôt vaut plus que mettre beaucoup.",
+    grad:"linear-gradient(135deg,#118ab2,#22b573)",
+    art:svgIcon('<rect x="14" y="62" width="16" height="24" rx="4" fill="#fff" opacity=".65"/><rect x="38" y="46" width="16" height="40" rx="4" fill="#fff" opacity=".8"/><rect x="62" y="26" width="16" height="60" rx="4" fill="#ffcf3f"/><path d="M14 52 L44 34 L80 14" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>') }
+];
+var CATS = [
+  {id:"tous", label:"Tous les jeux", color:"#17233b"},
+  {id:"business", label:"Business", color:"#ef476f"},
+  {id:"investir", label:"Investir", color:"#3a86ff"},
+  {id:"epargne", label:"Épargne & budget", color:"#22b573"},
+  {id:"apprendre", label:"Apprendre", color:"#8338ec"},
+  {id:"arcade", label:"Arcade", color:"#f0a500"}
+];
+var activeCat = "tous", query = "";
+
+function renderCats(){
+  $("cats").innerHTML = CATS.map(function(c){
+    return '<button class="cat" data-cat="' + c.id + '" aria-pressed="' + (activeCat===c.id) + '">' +
+      '<span class="dot" style="background:' + c.color + '"></span>' + c.label + '</button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".cat"), function(b){
+    b.onclick = function(){ activeCat = b.getAttribute("data-cat"); renderCats(); renderGrid(); };
+  });
+}
+function catLabel(id){ var c = CATS.filter(function(x){return x.id===id;})[0]; return c ? c.label : id; }
+function renderGrid(){
+  var list = GAMES.filter(function(g){
+    return (activeCat==="tous" || g.cat===activeCat) &&
+      (g.title + " " + g.desc).toLowerCase().indexOf(query) !== -1;
+  });
+  $("gamesCount").textContent = list.length + (list.length > 1 ? " jeux à découvrir" : " jeu à découvrir");
+  if(!list.length){
+    $("grid").innerHTML = '<div class="empty">Aucun jeu ne correspond à ta recherche.<br>Essaie un autre mot ou une autre catégorie.</div>';
+    return;
+  }
+  $("grid").innerHTML = list.map(function(g){
+    return '<button class="tile' + (g.big ? " big" : "") + '" data-game="' + g.id + '" style="background:' + g.grad + '" aria-label="Jouer à ' + g.title + '">' +
+      '<span class="tag">' + catLabel(g.cat) + '</span>' +
+      '<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5Z"/></svg></span>' +
+      '<span class="tile-art">' + g.art + '</span>' +
+      '<span class="tile-info"><h3>' + g.title + '</h3><p>' + g.desc + '</p></span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".tile"), function(t){
+    t.onclick = function(){ openGame(t.getAttribute("data-game")); };
+  });
+}
+
+/* ================= navigation ================= */
+var currentGame = null;
+function openGame(id){
+  stopTimers(); currentGame = id;
+  var g = GAMES.filter(function(x){ return x.id===id; })[0];
+  $("homeView").style.display = "none";
+  $("gameView").style.display = "block";
+  $("gameHead").style.background = g.grad;
+  window.scrollTo({top:0});
+  STARTERS[id](g);
+}
+function goHome(){
+  stopTimers(); currentGame = null;
+  $("gameView").style.display = "none";
+  $("homeView").style.display = "block";
+  window.scrollTo({top:0});
+}
+$("backBtn").onclick = goHome;
+$("logoBtn").onclick = goHome;
+$("heroPlay").onclick = function(){ openGame("empire"); };
+$("searchInput").addEventListener("input", function(e){
+  query = e.target.value.trim().toLowerCase();
+  if(currentGame) goHome();
+  renderGrid();
+});
+function head(g, text){ $("gameHead").innerHTML = "<h2>" + g.title + "</h2><p>" + text + "</p>"; }
+function tip(html){ return '<div class="tip"><b>La leçon de Sousou</b><br>' + html + '</div>'; }
+
+/* ================= 1. Empire Clicker ================= */
+function startEmpire(g){
+  head(g, "Chaque clic te rapporte de l'argent. Réinvestis tes gains dans des activités qui rapportent toutes seules, et fais grandir ton empire !");
+  var money = 0, total = 0, perClick = 1, rewarded = 0;
+  var UP = [
+    {name:"Stand de limonade", desc:"+1 €/seconde", base:15, rate:1, n:0, color:"#f0a500", icon:'<path d="M28 14 h44 l-6 72 H34 Z" fill="#fff"/><path d="M32 40 h36" stroke="#f0a500" stroke-width="7"/>'},
+    {name:"Revente en ligne", desc:"+6 €/seconde", base:100, rate:6, n:0, color:"#06d6a0", icon:'<rect x="18" y="26" width="64" height="48" rx="8" fill="#fff"/><path d="M18 40 h64" stroke="#06d6a0" stroke-width="7"/>'},
+    {name:"Food truck", desc:"+28 €/seconde", base:550, rate:28, n:0, color:"#ef476f", icon:'<rect x="12" y="34" width="52" height="34" rx="6" fill="#fff"/><path d="M64 46 h14 l10 12 v10 H64Z" fill="#fff"/><circle cx="30" cy="74" r="8" fill="#fff"/><circle cx="72" cy="74" r="8" fill="#fff"/>'},
+    {name:"Boutique en ville", desc:"+130 €/seconde", base:3000, rate:130, n:0, color:"#3a86ff", icon:'<path d="M20 42 L26 18 h48 l6 24 a12 12 0 0 1-24 0 a12 12 0 0 1-24 0 a12 12 0 0 1-12-6Z" fill="#fff"/><rect x="26" y="56" width="48" height="30" fill="#fff"/>'},
+    {name:"Application mobile", desc:"+650 €/seconde", base:16000, rate:650, n:0, color:"#8338ec", icon:'<rect x="30" y="10" width="40" height="80" rx="9" fill="#fff"/><circle cx="50" cy="78" r="4" fill="#8338ec"/>'},
+    {name:"Usine automatisée", desc:"+3 200 €/seconde", base:90000, rate:3200, n:0, color:"#118ab2", icon:'<path d="M14 86 V44 l24 14 V44 l24 14 V30 h14 v56Z" fill="#fff"/><rect x="66" y="12" width="10" height="24" fill="#fff"/>'},
+    {name:"Multinationale", desc:"+16 000 €/seconde", base:520000, rate:16000, n:0, color:"#0b7a55", icon:'<circle cx="50" cy="50" r="38" fill="#fff"/><path d="M12 50 h76 M50 12 c14 12 14 64 0 76 c-14-12-14-64 0-76" stroke="#0b7a55" stroke-width="5" fill="none"/>'}
+  ];
+  function cost(u){ return Math.ceil(u.base * Math.pow(1.16, u.n)); }
+  function perSec(){ return UP.reduce(function(s,u){ return s + u.rate*u.n; }, 0); }
+  function rank(){
+    if(total >= 1000000) return "Empire mondial";
+    if(total >= 100000) return "Grande entreprise";
+    if(total >= 10000) return "PME qui décolle";
+    if(total >= 1000) return "Petit business";
+    if(total >= 100) return "Micro-entrepreneur";
+    return "Débutant motivé";
+  }
+  $("gameBody").innerHTML =
+    '<div class="stats">' +
+      '<div class="stat"><small>Trésorerie</small><b id="eMoney">0 €</b></div>' +
+      '<div class="stat"><small>Revenus / seconde</small><b id="eRate">0 €</b></div>' +
+      '<div class="stat"><small>Par clic</small><b id="eClick">1 €</b></div>' +
+      '<div class="stat"><small>Statut</small><b id="eRank" style="font-size:19px">Débutant motivé</b></div>' +
+    '</div>' +
+    '<div class="click-zone"><div style="text-align:center">' +
+      '<div class="big-coin" id="bigCoin" role="button" tabindex="0" aria-label="Cliquer pour gagner de l\'argent">€</div>' +
+      '<p style="font-weight:800;color:var(--muted)">Clique sur la pièce pour vendre !<br>Objectif : 1 000 000 € de gains cumulés.</p>' +
+      '<button class="btn ghost" id="eUpgradeClick">Améliorer mon clic (50 €)</button>' +
+    '</div><div id="eShop"></div></div>' +
+    tip("C'est le principe du <b>réinvestissement</b> : au lieu de tout dépenser, tu utilises tes gains pour créer de nouvelles sources de revenus. Au début tu échanges ton temps contre de l'argent (les clics), puis ton argent travaille pour toi (les revenus par seconde).");
+  var clickCost = 50;
+  function render(){
+    $("eMoney").textContent = fmt(money);
+    $("eRate").textContent = fmt(perSec());
+    $("eClick").textContent = fmt(perClick);
+    $("eRank").textContent = rank();
+    var btn = $("eUpgradeClick");
+    btn.textContent = "Améliorer mon clic : +" + fmtNum(perClick) + " € → +" + fmtNum(perClick*2) + " € (" + fmt(clickCost) + ")";
+    btn.disabled = money < clickCost;
+    $("eShop").innerHTML = UP.map(function(u,i){
+      var c = cost(u);
+      return '<button class="upgrade" data-i="' + i + '"' + (money < c ? " disabled" : "") + '>' +
+        '<span class="ic" style="background:' + u.color + '"><svg viewBox="0 0 100 100">' + u.icon + '</svg></span>' +
+        '<span><b>' + u.name + (u.n ? " ×" + u.n : "") + '</b><small>' + u.desc + '</small></span>' +
+        '<span class="cost">' + fmt(c) + '<small>' + (money >= c ? "Acheter" : "Pas encore") + '</small></span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".upgrade"), function(b){
+      b.onclick = function(){
+        var u = UP[+b.getAttribute("data-i")], c = cost(u);
+        if(money < c) return;
+        money -= c; u.n++; render();
+        toast(u.name + " acheté ! +" + fmtNum(u.rate) + " €/seconde");
+      };
+    });
+  }
+  function earn(n){ money += n; total += n;
+    var milestones = [100,1000,10000,100000,1000000];
+    milestones.forEach(function(m,i){
+      if(total >= m && rewarded <= i){ rewarded = i+1; addCoins(20*(i+1), "empire de " + fmt(m) + " atteint"); }
+    });
+  }
+  var coin = $("bigCoin");
+  function doClick(e){
+    earn(perClick);
+    var plus = document.createElement("span");
+    plus.className = "float-plus"; plus.textContent = "+" + fmtNum(perClick) + " €";
+    var r = coin.getBoundingClientRect();
+    var x = e && e.clientX ? e.clientX - r.left : r.width/2;
+    plus.style.left = Math.max(10, x-24) + "px"; plus.style.top = "24px";
+    coin.appendChild(plus);
+    setTimeout(function(){ plus.remove(); }, 900);
+    render();
+  }
+  coin.addEventListener("pointerdown", doClick);
+  coin.addEventListener("keydown", function(e){ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); doClick(null); } });
+  $("eUpgradeClick").onclick = function(){
+    if(money < clickCost) return;
+    money -= clickCost; perClick *= 2; clickCost = Math.ceil(clickCost * 3.2); render();
+  };
+  every(1000, function(){ var r = perSec(); if(r > 0){ earn(r); render(); } });
+  render();
+}
+
+/* ================= 2. Bourse Express ================= */
+function startBourse(g){
+  head(g, "Tu as 1 000 € et 30 jours. L'action SousouTech monte et descend chaque jour : achète, vends, et termine avec le plus gros capital possible.");
+  var cash = 1000, shares = 0, price = 50, day = 1, history = [50], done = false;
+  var NEWS = [
+    {t:"SousouTech annonce des bénéfices records !", f:1.16},
+    {t:"Un concurrent lance un produit rival…", f:0.87},
+    {t:"Les analystes sont optimistes sur SousouTech.", f:1.08},
+    {t:"Rumeur de problème dans les usines SousouTech.", f:0.92},
+    {t:"SousouTech signe un énorme contrat !", f:1.22},
+    {t:"Le marché entier baisse aujourd'hui.", f:0.94},
+    {t:"Journée calme sur les marchés.", f:1.0},
+    {t:"Un influenceur vante les produits SousouTech.", f:1.11}
+  ];
+  $("gameBody").innerHTML =
+    '<div class="stats">' +
+      '<div class="stat"><small>Jour</small><b id="bDay">1 / 30</b></div>' +
+      '<div class="stat"><small>Prix de l\'action</small><b id="bPrice">50 €</b></div>' +
+      '<div class="stat"><small>Espèces</small><b id="bCash">1 000 €</b></div>' +
+      '<div class="stat"><small>Tes actions</small><b id="bShares">0</b></div>' +
+      '<div class="stat"><small>Valeur totale</small><b id="bTotal">1 000 €</b></div>' +
+    '</div>' +
+    '<canvas class="chart" id="bChart" width="900" height="320" aria-label="Graphique du prix de l\'action"></canvas>' +
+    '<div class="news" id="bNews">Le marché ouvre. À toi de jouer, trader !</div>' +
+    '<div class="btn-row">' +
+      '<button class="btn" id="bBuy1">Acheter 1</button>' +
+      '<button class="btn" id="bBuy10">Acheter 10</button>' +
+      '<button class="btn red" id="bSell1">Vendre 1</button>' +
+      '<button class="btn red" id="bSellAll">Tout vendre</button>' +
+      '<button class="btn blue" id="bNext" style="margin-left:auto">Jour suivant →</button>' +
+    '</div><div id="bEnd"></div>' +
+    tip("En bourse, personne ne connaît l'avenir : les prix bougent avec les nouvelles et les émotions des investisseurs. Les pros ne misent jamais tout sur une seule action — ils <b>diversifient</b> et investissent sur le long terme plutôt que de parier au jour le jour.");
+  function draw(){
+    var cv = $("bChart"), ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height, pad = 34;
+    ctx.clearRect(0,0,W,H);
+    var min = Math.min.apply(null, history.concat([45])), max = Math.max.apply(null, history.concat([55]));
+    var span = (max-min) || 1; min -= span*0.12; max += span*0.12;
+    ctx.strokeStyle = "rgba(120,140,175,.35)"; ctx.lineWidth = 1;
+    ctx.fillStyle = "rgba(120,140,175,.95)"; ctx.font = "700 17px Nunito"; ctx.textAlign = "left";
+    for(var i=0;i<=3;i++){
+      var y = pad + (H-2*pad)*i/3, v = max - (max-min)*i/3;
+      ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-14,y); ctx.stroke();
+      ctx.fillText(Math.round(v)+" €", 2, y-5);
+    }
+    var x = function(i){ return pad + (W-pad-24) * (history.length<2 ? 0 : i/(29)); };
+    var yv = function(v){ return pad + (H-2*pad) * (1 - (v-min)/(max-min)); };
+    var grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,"rgba(58,134,255,.4)"); grad.addColorStop(1,"rgba(58,134,255,0)");
+    ctx.beginPath();
+    history.forEach(function(v,i){ i ? ctx.lineTo(x(i),yv(v)) : ctx.moveTo(x(i),yv(v)); });
+    ctx.lineTo(x(history.length-1), H-pad); ctx.lineTo(x(0), H-pad); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath();
+    history.forEach(function(v,i){ i ? ctx.lineTo(x(i),yv(v)) : ctx.moveTo(x(i),yv(v)); });
+    ctx.strokeStyle = "#3a86ff"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.stroke();
+    var lx = x(history.length-1), ly = yv(price);
+    ctx.beginPath(); ctx.arc(lx,ly,8,0,7); ctx.fillStyle = "#ffcf3f"; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#d98e00"; ctx.stroke();
+  }
+  function render(){
+    $("bDay").textContent = Math.min(day,30) + " / 30";
+    $("bPrice").textContent = fmt(price);
+    $("bCash").textContent = fmt(cash);
+    $("bShares").textContent = shares;
+    $("bTotal").textContent = fmt(cash + shares*price);
+    $("bBuy1").disabled = done || cash < price;
+    $("bBuy10").disabled = done || cash < price*10;
+    $("bSell1").disabled = done || shares < 1;
+    $("bSellAll").disabled = done || shares < 1;
+    $("bNext").disabled = done;
+    draw();
+  }
+  function buy(n){ if(cash >= price*n && !done){ cash -= price*n; shares += n; render(); } }
+  function sell(n){ n = Math.min(n, shares); if(n>0 && !done){ cash += price*n; shares -= n; render(); } }
+  $("bBuy1").onclick = function(){ buy(1); };
+  $("bBuy10").onclick = function(){ buy(10); };
+  $("bSell1").onclick = function(){ sell(1); };
+  $("bSellAll").onclick = function(){ sell(shares); };
+  $("bNext").onclick = function(){
+    if(done) return;
+    if(day >= 30){ finish(); return; }
+    day++;
+    var news = NEWS[Math.floor(Math.random()*NEWS.length)];
+    var drift = 0.94 + Math.random()*0.13;
+    price = Math.max(4, Math.round(price * news.f * drift * 100)/100);
+    history.push(price);
+    $("bNews").textContent = "Jour " + day + " — " + news.t;
+    if(day >= 30) $("bNext").textContent = "Terminer et encaisser";
+    render();
+  };
+  function finish(){
+    done = true;
+    var total = cash + shares*price, gain = total - 1000;
+    var verdict = gain > 300 ? "Trader de génie ! Le marché n'a aucun secret pour toi."
+      : gain > 0 ? "Bien joué, tu termines en bénéfice !"
+      : gain === 0 ? "Tu récupères exactement ta mise."
+      : "Le marché t'a eu cette fois — c'est aussi ça, apprendre.";
+    $("bEnd").innerHTML = '<div class="result"><div class="big-num">' + fmt(total) + '</div>' +
+      '<p>' + verdict + '<br>Départ : 1 000 € · Résultat : <b class="' + (gain>=0?"up":"down") + '">' +
+      (gain>=0?"+":"") + fmt(gain) + '</b></p>' +
+      '<button class="btn blue" id="bReplay">Rejouer</button></div>';
+    $("bReplay").onclick = function(){ startBourse(g); };
+    addCoins(Math.max(10, Math.round(gain/5)), "session de bourse terminée");
+    render();
+  }
+  render();
+}
+
+/* ================= 3. Marché Malin ================= */
+function startMarche(g){
+  head(g, "Tu as 500 € et 14 jours. Les prix changent chaque jour : achète quand c'est bas, revends quand ça grimpe. Attention, à la fin ton stock ne vaut plus rien !");
+  var cash = 500, day = 1, done = false;
+  var ITEMS = [
+    {name:"Sneakers édition limitée", base:120, price:120, stock:0},
+    {name:"Console de jeux", base:280, price:280, stock:0},
+    {name:"Carte à collectionner rare", base:45, price:45, stock:0},
+    {name:"Montre connectée", base:90, price:90, stock:0},
+    {name:"Vélo électrique", base:420, price:420, stock:0}
+  ];
+  ITEMS.forEach(function(it){ it.price = Math.round(it.base * (0.75 + Math.random()*0.5)); it.prev = it.price; });
+  $("gameBody").innerHTML =
+    '<div class="stats">' +
+      '<div class="stat"><small>Jour</small><b id="mDay">1 / 14</b></div>' +
+      '<div class="stat"><small>Ton argent</small><b id="mCash">500 €</b></div>' +
+      '<div class="stat"><small>Valeur du stock</small><b id="mStock">0 €</b></div>' +
+    '</div><div><table><thead><tr>' +
+    '<th>Produit</th><th>Prix du jour</th><th class="hide">Tendance</th><th>Tu en as</th><th></th>' +
+    '</tr></thead><tbody id="mRows"></tbody></table></div>' +
+    '<div class="btn-row"><button class="btn blue" id="mNext">Jour suivant →</button></div>' +
+    '<div id="mEnd"></div>' +
+    tip("Acheter bas et vendre haut, c'est le cœur du commerce. Mais attention aux pièges : un stock qui ne se vend pas, c'est de l'argent bloqué. Les bons commerçants connaissent leurs prix, gardent une réserve de cash et ne mettent pas tout sur un seul produit.");
+  function stockValue(){ return ITEMS.reduce(function(s,it){ return s + it.stock*it.price; },0); }
+  function render(){
+    $("mDay").textContent = Math.min(day,14) + " / 14";
+    $("mCash").textContent = fmt(cash);
+    $("mStock").textContent = fmt(stockValue());
+    $("mRows").innerHTML = ITEMS.map(function(it,i){
+      var diff = it.price - it.prev;
+      var trend = diff > 0 ? '<span class="up">▲ +' + fmt(diff) + '</span>'
+        : diff < 0 ? '<span class="down">▼ ' + fmt(diff) + '</span>' : '<span>— stable</span>';
+      return '<tr><td><b>' + it.name + '</b></td><td>' + fmt(it.price) + '</td>' +
+        '<td class="hide">' + trend + '</td><td><b>' + it.stock + '</b></td>' +
+        '<td><div class="trade-btns"><button class="mini-btn" data-buy="' + i + '"' + (done||cash<it.price?" disabled":"") + '>Acheter</button>' +
+        '<button class="mini-btn sell" data-sell="' + i + '"' + (done||it.stock<1?" disabled":"") + '>Vendre</button></div></td></tr>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"), function(b){
+      b.onclick = function(){ var it = ITEMS[+b.getAttribute("data-buy")];
+        if(cash >= it.price){ cash -= it.price; it.stock++; render(); } };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-sell]"), function(b){
+      b.onclick = function(){ var it = ITEMS[+b.getAttribute("data-sell")];
+        if(it.stock > 0){ cash += it.price; it.stock--; render(); } };
+    });
+    $("mNext").disabled = done;
+    if(day >= 14 && !done) $("mNext").textContent = "Terminer le marché";
+  }
+  $("mNext").onclick = function(){
+    if(done) return;
+    if(day >= 14){
+      done = true;
+      var gain = cash - 500;
+      var verdict = gain > 250 ? "Commerçant hors pair, le marché est à toi !"
+        : gain > 0 ? "Belle marge, tu as l'œil pour les affaires !"
+        : gain === 0 ? "Tu repars avec ta mise de départ."
+        : "Tu termines en perte — les prix t'ont piégé cette fois.";
+      $("mEnd").innerHTML = '<div class="result"><div class="big-num">' + fmt(cash) + '</div>' +
+        '<p>' + verdict + '<br>Départ : 500 € · Résultat : <b class="' + (gain>=0?"up":"down") + '">' +
+        (gain>=0?"+":"") + fmt(gain) + '</b>' +
+        (stockValue()>0 ? '<br>Il te restait du stock invendu : il ne vaut plus rien, dommage !' : '') + '</p>' +
+        '<button class="btn blue" id="mReplay">Rejouer</button></div>';
+      $("mReplay").onclick = function(){ startMarche(g); };
+      addCoins(Math.max(10, Math.round(gain/4)), "marché terminé");
+      render(); return;
+    }
+    day++;
+    ITEMS.forEach(function(it){
+      it.prev = it.price;
+      var shock = Math.random() < 0.14 ? (Math.random()<0.5 ? 0.62 : 1.55) : 1;
+      var pull = 1 + (it.base - it.price)/it.base * 0.18;
+      it.price = Math.max(5, Math.round(it.price * (0.82 + Math.random()*0.38) * shock * pull));
+    });
+    render();
+  };
+  render();
+}
+
+/* ================= 4. Budget Hero ================= */
+function startBudget(g){
+  head(g, "Tu gagnes 1 800 € ce mois-ci. À chaque situation, fais ton choix : ton épargne et ton bonheur évoluent. Objectif : finir le mois avec le plus d'épargne possible sans être malheureux !");
+  var savings = 0, happy = 60, step = 0;
+  var STEPS = [
+    {q:"Le salaire tombe : 1 800 €. Premier réflexe ?", a:[
+      {t:"Je mets 300 € de côté tout de suite, puis je vis avec le reste", s:300, h:2, f:"Excellent réflexe : « paie-toi d'abord ». L'épargne automatique dès le salaire, c'est la méthode des pros."},
+      {t:"Je me fais plaisir, j'épargnerai ce qui restera en fin de mois", s:0, h:8, f:"Classique… mais en fin de mois, il ne reste presque jamais rien. L'épargne doit passer en premier."},
+      {t:"Je mets 600 € de côté, ceinture serrée tout le mois", s:600, h:-10, f:"Ambitieux ! Mais un budget trop dur à tenir finit souvent abandonné. L'équilibre compte."}]},
+    {q:"Ton loyer et tes charges fixes : 750 €. Un colocataire cherche une chambre, tu peux partager et payer 450 €.", a:[
+      {t:"Je prends un colocataire : −300 € de charges", s:300, h:-4, f:"Le logement est souvent la plus grosse dépense. La réduire, c'est le levier d'épargne n°1."},
+      {t:"Je garde mon appart solo, ma tranquillité n'a pas de prix", s:0, h:6, f:"C'est un choix de confort assumé. Sache juste ce qu'il te coûte : 300 € par mois, 3 600 € par an."}]},
+    {q:"Courses du mois : supermarché classique (320 €) ou marché + cuisine maison (210 €) ?", a:[
+      {t:"Marché et cuisine maison", s:110, h:3, f:"Cuisiner soi-même coûte bien moins cher que les plats préparés — et c'est meilleur pour la santé."},
+      {t:"Supermarché, rapide et sans réfléchir", s:0, h:0, f:"Pratique, mais les achats impulsifs en rayon font vite grimper l'addition."},
+      {t:"Livraison à domicile presque tous les soirs (520 €)", s:-200, h:9, f:"La livraison, c'est le budget nourriture qui explose : frais + prix gonflés. À réserver aux occasions."}]},
+    {q:"Une promo « −70 % aujourd'hui seulement ! » sur des sneakers à 90 € que tu n'avais pas prévues.", a:[
+      {t:"Je résiste : je n'en avais pas besoin", s:0, h:-2, f:"Bravo ! Une promo sur un achat inutile, ce n'est pas une économie, c'est une dépense de 90 €."},
+      {t:"Je craque, c'est une affaire en or", s:-90, h:7, f:"Le marketing joue sur l'urgence. Astuce : attends 48 h avant tout achat non prévu, l'envie passe souvent."}]},
+    {q:"Ton téléphone rend l'âme. Réparation 80 €, modèle reconditionné 250 €, dernier cri 999 € en 24 fois.", a:[
+      {t:"Je le fais réparer : 80 €", s:-80, h:0, f:"Réparer plutôt que remplacer : souvent le choix le plus malin pour le portefeuille et la planète."},
+      {t:"Reconditionné garanti : 250 €", s:-250, h:4, f:"Bon compromis : quasi neuf, bien moins cher. Le reconditionné est un vrai bon plan."},
+      {t:"Le dernier modèle en 24 fois, 42 €/mois", s:-42, h:10, f:"Attention au piège : 42 € × 24 = plus de 1 000 €, et tu t'engages pour 2 ans. Le crédit à la consommation coûte cher."}]},
+    {q:"Un ami te propose un week-end entre potes : 180 € tout compris. Tu as très envie d'y aller.", a:[
+      {t:"J'y vais, les souvenirs comptent aussi", s:-180, h:14, f:"Bien vu : épargner ne veut pas dire ne jamais profiter. L'important, c'est que ce soit un choix, pas un réflexe."},
+      {t:"Je décline pour protéger mon épargne", s:0, h:-8, f:"Ton épargne te remercie, mais attention à ne pas t'isoler : l'argent est un outil, pas une prison."}]},
+    {q:"Surprise : une prime de 400 € de ton employeur !", a:[
+      {t:"100 % en épargne, je ne change rien à mon mois", s:400, h:2, f:"Les revenus exceptionnels épargnés en entier font décoller l'épargne sans effort de privation."},
+      {t:"Moitié épargne, moitié plaisir", s:200, h:8, f:"Équilibre parfait : tu avances vers tes objectifs tout en te récompensant."},
+      {t:"Fête ! Tout part en week-end de luxe", s:0, h:12, f:"Sympa sur le moment… mais cette prime aurait pu devenir ton fonds d'urgence."}]},
+    {q:"Fin du mois : il te reste un peu d'argent sur le compte courant. Que faire ?", a:[
+      {t:"Je le transfère sur mon livret d'épargne", s:120, h:2, f:"Parfait : l'argent qui dort sur le compte courant finit dépensé. Sur un livret, il rapporte des intérêts."},
+      {t:"Je le laisse, ça servira le mois prochain", s:0, h:0, f:"Risqué : sans barrière, cet argent fondra dans les dépenses du quotidien."}]}
+  ];
+  function render(){
+    if(step >= STEPS.length){ finish(); return; }
+    var st = STEPS[step];
+    var dots = STEPS.map(function(_,i){
+      return '<i class="' + (i<step?"done":i===step?"now":"") + '"></i>';
+    }).join("");
+    $("gameBody").innerHTML =
+      '<div class="stats">' +
+        '<div class="stat"><small>Épargne du mois</small><b id="budSav">' + fmt(savings) + '</b></div>' +
+        '<div class="stat"><small>Bonheur</small><b>' + happy + ' / 100</b></div>' +
+        '<div class="stat"><small>Situation</small><b>' + (step+1) + ' / ' + STEPS.length + '</b></div>' +
+      '</div><div class="q-progress">' + dots + '</div>' +
+      '<div class="question">' + st.q + '</div>' +
+      '<div class="answers" style="grid-template-columns:1fr">' +
+        st.a.map(function(a,i){ return '<button class="answer" data-i="' + i + '">' + a.t + '</button>'; }).join("") +
+      '</div><div id="budFeed"></div>';
+    Array.prototype.forEach.call(document.querySelectorAll(".answer"), function(b){
+      b.onclick = function(){
+        var a = st.a[+b.getAttribute("data-i")];
+        savings += a.s; happy = Math.max(0, Math.min(100, happy + a.h));
+        Array.prototype.forEach.call(document.querySelectorAll(".answer"), function(x){ x.disabled = true; });
+        b.classList.add(a.s >= 0 ? "correct" : "wrong");
+        $("budFeed").innerHTML = '<div class="explain">' +
+          (a.s !== 0 ? '<b class="' + (a.s>0?"up":"down") + '">' + (a.s>0?"+":"") + fmt(a.s) + ' d\'épargne.</b> ' : '') +
+          a.f + '</div><div class="btn-row"><button class="btn" id="budNext">' +
+          (step === STEPS.length-1 ? "Voir mon bilan" : "Situation suivante →") + '</button></div>';
+        $("budNext").onclick = function(){ step++; render(); };
+      };
+    });
+  }
+  function finish(){
+    var score = savings + happy*2;
+    var verdict = savings >= 900 && happy >= 55 ? "Budget de champion : tu épargnes fort sans te priver de vivre !"
+      : savings >= 500 ? "Très beau mois ! Tu maîtrises l'art d'épargner."
+      : savings >= 200 ? "Pas mal ! Quelques ajustements et ton épargne décollera."
+      : savings >= 0 ? "Mois serré : ton épargne a survécu, mais de justesse."
+      : "Mois dans le rouge : tu as dépensé plus que ton épargne. Rejoue en mode fourmi !";
+    $("gameBody").innerHTML =
+      '<div class="result"><div class="big-num">' + fmt(savings) + '</div>' +
+      '<p><b>Épargne du mois</b> · Bonheur : ' + happy + '/100<br>' + verdict + '<br>' +
+      'À ce rythme, sur un an : <b>' + fmt(savings*12) + '</b> d\'épargne.</p>' +
+      '<button class="btn" id="budReplay">Rejouer le mois</button></div>' +
+      tip("La règle des pros : <b>revenus − épargne = dépenses</b>, et non l'inverse. On décide d'abord combien on met de côté (idéalement 10 à 20 % du salaire), puis on vit avec le reste. Et on garde toujours un fonds d'urgence de 3 mois de dépenses.");
+    $("budReplay").onclick = function(){ startBudget(g); };
+    addCoins(Math.max(10, Math.round(score/12)), "mois de budget terminé");
+  }
+  render();
+}
+
+/* ================= 5. Quiz Millionnaire ================= */
+function startQuiz(g){
+  head(g, "10 questions pour tester ton intelligence financière. Chaque bonne réponse rapporte des pièces, et chaque explication te rend plus riche en connaissances.");
+  var Q = [
+    {q:"Tu places 1 000 € à 5 % d'intérêts par an. Combien auras-tu après 2 ans (intérêts composés) ?", a:["1 100 €","1 102,50 €","1 050 €","1 200 €"], ok:1,
+     f:"Après 1 an : 1 050 €. La 2e année, les 5 % s'appliquent sur 1 050 €, soit +52,50 €. Les intérêts produisent des intérêts : c'est la capitalisation."},
+    {q:"Quelle est la meilleure première étape pour épargner ?", a:["Attendre une augmentation","Mettre de côté dès le salaire, avant de dépenser","Acheter des actions au hasard","Jouer au loto"], ok:1,
+     f:"« Paie-toi d'abord » : un virement automatique le jour du salaire, même petit, bat toutes les bonnes résolutions de fin de mois."},
+    {q:"L'inflation est de 3 % et ton livret rapporte 2 %. Ton argent…", a:["Gagne du pouvoir d'achat","Perd du pouvoir d'achat","Ne change pas","Double"], ok:1,
+     f:"Si les prix montent plus vite que tes intérêts, ton épargne perd de la valeur réelle. D'où l'intérêt d'investir une partie sur le long terme."},
+    {q:"« Diversifier » ses investissements, ça veut dire…", a:["Tout miser sur l'action du moment","Répartir entre plusieurs placements différents","Changer d'avis chaque semaine","Investir uniquement en crypto"], ok:1,
+     f:"Ne pas mettre tous ses œufs dans le même panier : si un placement chute, les autres amortissent le choc."},
+    {q:"Un produit coûte 80 € avec « −20 % » : quel est le prix final ?", a:["60 €","64 €","66 €","72 €"], ok:1,
+     f:"20 % de 80 € = 16 €. Prix final : 80 − 16 = 64 €. Savoir calculer les pourcentages, c'est ne jamais se faire avoir."},
+    {q:"Qu'est-ce qu'un « revenu passif » ?", a:["Un salaire versé en retard","Un revenu qui tombe sans travailler chaque heure","Une aide de l'État","Un prêt bancaire"], ok:1,
+     f:"Loyers, dividendes, ventes d'un produit créé une fois… L'argent ou le travail passé continue de rapporter. C'est l'objectif de l'Empire Clicker !"},
+    {q:"Tu veux un fonds d'urgence. Combien viser en général ?", a:["50 €","1 semaine de dépenses","3 à 6 mois de dépenses","10 ans de salaire"], ok:2,
+     f:"3 à 6 mois de dépenses sur un livret accessible : de quoi encaisser un imprévu sans crédit ni panique."},
+    {q:"Un crédit à la consommation à 15 % par an pour acheter un téléphone, c'est…", a:["Une bonne affaire","Très cher : tu paieras bien plus que le prix","Gratuit si on paie vite","Obligatoire"], ok:1,
+     f:"15 % d'intérêts, c'est énorme. Épargner avant d'acheter coûte toujours moins cher qu'emprunter après."},
+    {q:"Qui a le plus de chances de finir avec le plus d'argent à 60 ans ?", a:["Celui qui investit 100 €/mois dès 20 ans","Celui qui investit 300 €/mois dès 45 ans","Celui qui garde tout en liquide","Celui qui attend le « bon moment »"], ok:0,
+     f:"Grâce aux intérêts composés, le temps bat le montant. Commencer tôt, même petit, est le super-pouvoir des investisseurs."},
+    {q:"Pour générer tes premiers revenus en plus d'un salaire, le plus réaliste :", a:["Devenir trader du jour au lendemain","Vendre une compétence ou un service que les gens demandent","Compter sur un héritage","Acheter des billets de loterie"], ok:1,
+     f:"Cours particuliers, montage vidéo, réparation, revente… L'argent vient d'une valeur apportée aux autres. Commence petit, grandis ensuite."}
+  ];
+  var step = 0, score = 0;
+  function render(){
+    if(step >= Q.length){ finish(); return; }
+    var item = Q[step];
+    var dots = Q.map(function(_,i){ return '<i class="' + (i<step?"done":i===step?"now":"") + '"></i>'; }).join("");
+    $("gameBody").innerHTML =
+      '<div class="stats"><div class="stat"><small>Question</small><b>' + (step+1) + ' / ' + Q.length + '</b></div>' +
+      '<div class="stat"><small>Bonnes réponses</small><b>' + score + '</b></div></div>' +
+      '<div class="q-progress">' + dots + '</div>' +
+      '<div class="question">' + item.q + '</div>' +
+      '<div class="answers">' + item.a.map(function(a,i){
+        return '<button class="answer" data-i="' + i + '">' + a + '</button>'; }).join("") + '</div>' +
+      '<div id="qFeed"></div>';
+    Array.prototype.forEach.call(document.querySelectorAll(".answer"), function(b){
+      b.onclick = function(){
+        var i = +b.getAttribute("data-i"), good = i === item.ok;
+        if(good){ score++; addCoins(15); }
+        Array.prototype.forEach.call(document.querySelectorAll(".answer"), function(x){
+          x.disabled = true;
+          if(+x.getAttribute("data-i") === item.ok) x.classList.add("correct");
+          else if(x === b) x.classList.add("wrong");
+        });
+        $("qFeed").innerHTML = '<div class="explain"><b>' + (good ? "Bonne réponse ! +15 pièces." : "Pas tout à fait.") + '</b> ' + item.f + '</div>' +
+          '<div class="btn-row"><button class="btn" id="qNext">' + (step===Q.length-1 ? "Voir mon résultat" : "Question suivante →") + '</button></div>';
+        $("qNext").onclick = function(){ step++; render(); };
+      };
+    });
+  }
+  function finish(){
+    var verdict = score >= 9 ? "Intelligence financière de millionnaire !"
+      : score >= 7 ? "Excellent, tu as de très bons réflexes d'argent."
+      : score >= 5 ? "Bon début ! Encore quelques parties et tu seras incollable."
+      : "C'est en jouant qu'on apprend : refais le quiz, les réponses vont rentrer.";
+    $("gameBody").innerHTML =
+      '<div class="result"><div class="big-num">' + score + ' / ' + Q.length + '</div>' +
+      '<p>' + verdict + '</p><button class="btn" id="qReplay">Refaire le quiz</button></div>' +
+      tip("Retiens l'essentiel : <b>épargne d'abord, évite les crédits chers, commence tôt et diversifie</b>. Ces quatre réflexes valent plus que tous les « tuyaux » de trading.");
+    $("qReplay").onclick = function(){ startQuiz(g); };
+    if(score === Q.length) addCoins(50, "quiz parfait");
+  }
+  render();
+}
+
+/* ================= 6. Attrape les Pièces ================= */
+function startAttrape(g){
+  head(g, "45 secondes pour remplir ta tirelire ! Déplace le panier avec la souris, le doigt ou les flèches. Pièces : +10 €, gros billets : +50 €, factures : −30 €.");
+  $("gameBody").innerHTML =
+    '<div class="stats">' +
+      '<div class="stat"><small>Tirelire</small><b id="aScore">0 €</b></div>' +
+      '<div class="stat"><small>Temps restant</small><b id="aTime">45 s</b></div>' +
+      '<div class="stat"><small>Pièces attrapées</small><b id="aCaught">0</b></div>' +
+    '</div>' +
+    '<canvas class="arcade" id="aCanvas" width="900" height="520" aria-label="Zone de jeu : attrape les pièces qui tombent"></canvas>' +
+    '<div class="btn-row"><button class="btn gold" id="aStart">▶ Lancer la partie</button></div>' +
+    '<div id="aEnd"></div>' +
+    tip("Dans la vraie vie aussi, l'argent « tombe » par petites sommes : une vente ici, une économie là. Ceux qui s'enrichissent sont ceux qui <b>attrapent ces petites sommes et les gardent</b> au lieu de les laisser filer dans les factures et les achats impulsifs.");
+  var cv = $("aCanvas"), ctx = cv.getContext("2d");
+  var basketX = 450, items = [], score = 0, caught = 0, timeLeft = 45, playing = false, spawnAt = 0, lastTs = 0;
+  function drawScene(){
+    ctx.clearRect(0,0,900,520);
+    var grad = ctx.createLinearGradient(0,0,0,520);
+    grad.addColorStop(0,"rgba(58,134,255,.14)"); grad.addColorStop(1,"rgba(34,181,115,.16)");
+    ctx.fillStyle = grad; ctx.fillRect(0,0,900,520);
+    items.forEach(function(it){
+      if(it.type === "bill"){
+        ctx.fillStyle = "#ef476f";
+        ctx.beginPath(); ctx.roundRect(it.x-30, it.y-20, 60, 42, 7); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "800 17px Nunito"; ctx.textAlign = "center";
+        ctx.fillText("−30 €", it.x, it.y+6);
+      } else {
+        var r = it.type === "gold" ? 27 : 21;
+        ctx.beginPath(); ctx.arc(it.x, it.y, r, 0, 7);
+        ctx.fillStyle = it.type === "gold" ? "#8ee63c" : "#ffcf3f"; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = it.type === "gold" ? "#22b573" : "#d98e00"; ctx.stroke();
+        ctx.fillStyle = it.type === "gold" ? "#0b5a38" : "#7a5200";
+        ctx.font = "800 " + (it.type==="gold"?21:19) + "px Baloo 2"; ctx.textAlign = "center";
+        ctx.fillText("€", it.x, it.y+7);
+      }
+    });
+    /* panier / tirelire */
+    ctx.fillStyle = "#8a5a2b";
+    ctx.beginPath();
+    ctx.moveTo(basketX-72, 452); ctx.lineTo(basketX+72, 452);
+    ctx.lineTo(basketX+54, 512); ctx.lineTo(basketX-54, 512); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#a96f36"; ctx.fillRect(basketX-78, 440, 156, 18);
+    ctx.fillStyle = "#ffcf3f"; ctx.font = "800 22px Baloo 2"; ctx.textAlign = "center";
+    ctx.fillText("€", basketX, 492);
+  }
+  function loop(ts){
+    if(!playing) return;
+    var dt = Math.min(50, ts - lastTs || 16); lastTs = ts;
+    if(ts > spawnAt){
+      spawnAt = ts + 420 + Math.random()*380;
+      var roll = Math.random();
+      items.push({ x: 50 + Math.random()*800, y: -30,
+        vy: 2.6 + Math.random()*2.4 + (45-timeLeft)*0.045,
+        type: roll < 0.24 ? "bill" : roll < 0.36 ? "gold" : "coin" });
+    }
+    items = items.filter(function(it){
+      it.y += it.vy * dt/16;
+      if(it.y > 438 && it.y < 478 && Math.abs(it.x - basketX) < 78){
+        if(it.type === "bill") score -= 30;
+        else { score += it.type === "gold" ? 50 : 10; caught++; }
+        $("aScore").textContent = fmt(score);
+        $("aCaught").textContent = caught;
+        return false;
+      }
+      return it.y < 545;
+    });
+    drawScene();
+    requestAnimationFrame(loop);
+  }
+  function moveTo(clientX){
+    var r = cv.getBoundingClientRect();
+    basketX = Math.max(78, Math.min(822, (clientX - r.left) / r.width * 900));
+    if(!playing) drawScene();
+  }
+  cv.addEventListener("pointermove", function(e){ moveTo(e.clientX); });
+  cv.addEventListener("pointerdown", function(e){ moveTo(e.clientX); });
+  document.onkeydown = function(e){
+    if(currentGame !== "attrape") return;
+    if(e.key === "ArrowLeft"){ basketX = Math.max(78, basketX-42); if(!playing) drawScene(); }
+    if(e.key === "ArrowRight"){ basketX = Math.min(822, basketX+42); if(!playing) drawScene(); }
+  };
+  $("aStart").onclick = function(){
+    if(playing) return;
+    score = 0; caught = 0; timeLeft = 45; items = []; playing = true; lastTs = 0; spawnAt = 0;
+    $("aEnd").innerHTML = "";
+    $("aScore").textContent = "0 €"; $("aCaught").textContent = "0"; $("aTime").textContent = "45 s";
+    $("aStart").disabled = true; $("aStart").textContent = "À toi d'attraper !";
+    requestAnimationFrame(loop);
+    every(1000, function(){
+      if(!playing) return;
+      timeLeft--;
+      $("aTime").textContent = Math.max(0,timeLeft) + " s";
+      if(timeLeft <= 0){
+        playing = false; stopTimers(); drawScene();
+        $("aStart").disabled = false; $("aStart").textContent = "▶ Rejouer";
+        var verdict = score >= 400 ? "Tirelire pleine à craquer, réflexes de pro !"
+          : score >= 220 ? "Belle récolte !"
+          : score >= 0 ? "Pas mal, mais les factures t'ont ralenti."
+          : "Les factures ont gagné cette manche… revanche ?";
+        $("aEnd").innerHTML = '<div class="result"><div class="big-num">' + fmt(score) + '</div>' +
+          '<p>' + verdict + ' (' + caught + ' pièces attrapées)</p></div>';
+        addCoins(Math.max(5, Math.round(score/8)), "tirelire remplie");
+      }
+    });
+  };
+  drawScene();
+}
+
+/* ================= 7. Machine à Intérêts ================= */
+function startInterets(g){
+  head(g, "Bouge les curseurs et regarde ton argent grandir tout seul grâce aux intérêts composés. Compare : commencer tôt avec peu, ou tard avec beaucoup ?");
+  $("gameBody").innerHTML =
+    '<div class="sliders">' +
+      slider("iStart","Capital de départ",0,10000,500,100," €") +
+      slider("iMonthly","Épargne chaque mois",0,1000,150,10," €") +
+      slider("iYears","Durée",1,40,20,1," ans") +
+      slider("iRate","Rendement annuel moyen",0,12,6,0.5," %") +
+    '</div>' +
+    '<div class="stats" style="margin-top:22px">' +
+      '<div class="stat"><small>Tu auras versé</small><b id="iPaid">—</b></div>' +
+      '<div class="stat"><small>Intérêts gagnés</small><b id="iGain" style="color:var(--green)">—</b></div>' +
+      '<div class="stat"><small>Capital final</small><b id="iFinal">—</b></div>' +
+    '</div>' +
+    '<div class="bars" id="iBars" aria-hidden="true"></div>' +
+    '<div class="legend"><span class="l1">Ton argent versé</span><span class="l2">La part des intérêts</span></div>' +
+    '<div class="btn-row"><button class="btn" id="iChallenge">Défi : atteindre 100 000 €</button></div>' +
+    '<div id="iFeed"></div>' +
+    tip("Einstein aurait dit que les intérêts composés sont la « huitième merveille du monde ». Le secret n'est pas le montant, c'est <b>le temps</b> : chaque année gagnée au début vaut bien plus qu'un gros versement à la fin. Attention : un rendement n'est jamais garanti, cette simulation est une illustration.");
+  function slider(id,label,min,max,val,step,unit){
+    return '<div class="slider-row"><label for="' + id + '">' + label +
+      '<output id="' + id + 'Out">' + val.toLocaleString("fr-FR") + unit + '</output></label>' +
+      '<input type="range" id="' + id + '" min="' + min + '" max="' + max + '" value="' + val + '" step="' + step + '"></div>';
+  }
+  var challenged = false;
+  function compute(){
+    var start = +$("iStart").value, monthly = +$("iMonthly").value,
+        years = +$("iYears").value, rate = +$("iRate").value;
+    $("iStartOut").textContent = fmt(start);
+    $("iMonthlyOut").textContent = fmt(monthly);
+    $("iYearsOut").textContent = years + (years>1?" ans":" an");
+    $("iRateOut").textContent = rate.toLocaleString("fr-FR") + " %";
+    var capital = start, paid = start, series = [];
+    for(var y=1; y<=years; y++){
+      for(var m=0; m<12; m++){ capital = capital * (1 + rate/100/12) + monthly; paid += monthly; }
+      series.push({capital:capital, paid:paid});
+    }
+    $("iPaid").textContent = fmt(paid);
+    $("iGain").textContent = fmt(capital - paid);
+    $("iFinal").textContent = fmt(capital);
+    var max = series[series.length-1].capital || 1;
+    $("iBars").innerHTML = series.map(function(s){
+      var hTotal = Math.max(3, s.capital/max*100), hPaid = Math.max(2, s.paid/max*100);
+      return '<i style="height:' + hTotal + '%" title="' + fmt(s.capital) + '"></i>';
+    }).join("");
+    if(challenged && capital >= 100000){
+      challenged = false;
+      $("iFeed").innerHTML = '<div class="explain"><b>Défi relevé !</b> Tu atteins ' + fmt(capital) +
+        ' en versant ' + fmt(paid) + ' de ta poche — les intérêts ont offert les ' + fmt(capital-paid) + ' restants. +60 pièces !</div>';
+      addCoins(60, "défi 100 000 € relevé");
+    }
+    return capital;
+  }
+  ["iStart","iMonthly","iYears","iRate"].forEach(function(id){
+    $(id).addEventListener("input", compute);
+  });
+  $("iChallenge").onclick = function(){
+    challenged = true;
+    $("iFeed").innerHTML = '<div class="explain">Défi en cours : ajuste les curseurs pour atteindre <b>100 000 €</b> de capital final… en versant le moins possible de ta poche !</div>';
+    compute();
+  };
+  compute();
+}
+
+/* ================= boot ================= */
+var STARTERS = {
+  empire:startEmpire, bourse:startBourse, marche:startMarche, budget:startBudget,
+  quiz:startQuiz, attrape:startAttrape, interets:startInterets
+};
+renderCats();
+renderGrid();
+renderLevel();
+$("walletCoins").textContent = fmtNum(coins);
+
+/* ================= installation (PWA) ================= */
+var isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true;
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstall = e;
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstall = null;
+  hideInstallUI();
+  toast("Sousou est installé sur ton écran d'accueil !");
+});
+function hideInstallUI(){
+  $("heroInstall").style.display = "none";
+  $("installHead").style.display = "none";
+  $("installPanel").style.display = "none";
+}
+function askInstall(){
+  if(deferredInstall){
+    /* API d'installation du navigateur (BeforeInstallPromptEvent) */
+    var showInstallPrompt = deferredInstall.prompt.bind(deferredInstall);
+    showInstallPrompt();
+    deferredInstall.userChoice.then(function(choice){
+      if(choice.outcome === "accepted") deferredInstall = null;
+    });
+  } else {
+    $("installPanel").scrollIntoView({behavior:"smooth", block:"center"});
+    toast("Suis les étapes ci-dessous pour ajouter Sousou à ton écran d'accueil.");
+  }
+}
+$("heroInstall").onclick = askInstall;
+$("installBtn").onclick = askInstall;
+if(isStandalone) hideInstallUI();
+
+/* Service worker : hors-ligne + installation. Il doit vivre à la racine
+   du site pour contrôler la page (paquet installable) ; repli sur
+   assets/ dans l'aperçu Muse, où seul ce dossier est servi. */
+if("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(function(){
+    return navigator.serviceWorker.register("assets/sw.js");
+  }).catch(function(){ /* hors-ligne indisponible, le jeu reste jouable */ });
+}
+</script>
+</body>
+</html>
