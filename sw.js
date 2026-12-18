@@ -10,13 +10,13 @@ const ROOT = self.location.pathname.includes('/assets/') ? '../' : './';
 const ASSETS = [
   ROOT + 'index.html',
   ROOT + 'manifest.webmanifest',
-  ROOT + 'icon-180.png',
-  ROOT + 'icon-192.png',
-  ROOT + 'icon-512.png',
+  ROOT + 'icon-180.svg',
+  ROOT + 'icon-192.svg',
+  ROOT + 'icon-512.svg',
   ROOT + 'assets/manifest.webmanifest',
-  ROOT + 'assets/icon-180.png',
-  ROOT + 'assets/icon-192.png',
-  ROOT + 'assets/icon-512.png',
+  ROOT + 'assets/icon-180.svg',
+  ROOT + 'assets/icon-192.svg',
+  ROOT + 'assets/icon-512.svg',
 ];
 
 self.addEventListener('install', (e) => {
