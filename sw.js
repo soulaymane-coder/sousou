@@ -2,7 +2,7 @@
 // Il met la page et ses icônes en cache pour jouer hors-ligne.
 // Les pièces et la progression ne passent jamais par ici : elles restent
 // dans le localStorage du navigateur, sur l'appareil.
-const CACHE = 'sousou-v1';
+const CACHE = 'sousou-v2';
 // Paquet à plat : index.html, icônes, manifest et ce fichier vivent
 // tous à la racine du site. On retrouve la racine à partir de
 // l'emplacement de ce fichier (repli assets/ pour l'aperçu Muse).
